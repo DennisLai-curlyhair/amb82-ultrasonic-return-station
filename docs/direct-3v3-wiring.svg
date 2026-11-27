@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1180" viewBox="0 0 1700 1180"><g font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" fill="#193f34">
+<rect width="1700" height="1180" fill="#f4f6f0"/>
+<rect width="1700" height="145" fill="#163e34"/>
+<text x="60" y="54" font-size="24" fill="#b8d6bf">作業三 / HW-DIRECT-3V3-01 / 3.3V 直連設計</text>
+<text x="60" y="111" font-size="40" font-weight="700" fill="white">只用四條杜邦線：AMB82-MINI ＋ 超音波模組</text>
+<rect x="60" y="168" width="1580" height="72" rx="13" fill="#fff0d3" stroke="#dfbd78"/>
+<text x="82" y="197" font-size="22" font-weight="700">適用條件：模組須支援 3.3V 供電、3.3V Echo 輸出及 Trig／Echo 脈寬介面。</text>
+<text x="82" y="225" font-size="19" fill="#8f5724">目前僅確認印字為 HC-SR04，尚未確認硬體版本；不要把此圖當成所有 HC-SR04 都能直連。</text>
+
+<text x="177" y="314" text-anchor="middle" font-size="28" font-weight="700">電腦 USB</text>
+<rect x="60" y="350" width="235" height="150" rx="12" fill="#dce8df" stroke="#698879" stroke-width="3"/>
+<rect x="77" y="367" width="201" height="114" rx="5" fill="#eff5ef"/>
+<text x="177" y="410" text-anchor="middle" font-size="22">網頁監控</text>
+<text x="177" y="449" text-anchor="middle" font-size="19">localhost:8090</text>
+<path d="M177 500 V528 M113 531 H241" fill="none" stroke="#698879" stroke-width="10"/>
+<path d="M295 430 H450" fill="none" stroke="#6c7c84" stroke-width="15"/>
+<text x="371" y="392" text-anchor="middle" font-size="20">USB 供電＋資料</text>
+<text x="60" y="595" font-size="23" font-weight="700">電源仍來自 USB</text>
+<text x="60" y="638" font-size="21">USB 5V → 板上穩壓</text>
+<text x="60" y="677" font-size="21">→ VDD_3.3 → 模組 VCC</text>
+<text x="60" y="732" font-size="21">UART USB 一條線即可</text>
+
+<rect x="450" y="280" width="360" height="500" rx="18" fill="#e1eee2" stroke="#307455" stroke-width="3"/>
+<text x="630" y="326" text-anchor="middle" font-size="30" font-weight="700">AMB82-MINI</text>
+<text x="630" y="360" text-anchor="middle" font-size="18">依板上腳位名稱接線</text>
+<rect x="433" y="408" width="42" height="46" rx="4" fill="#bdc8cc" stroke="#6c7c84" stroke-width="3"/>
+<text x="480" y="440" font-size="18">UART USB</text>
+<text x="791" y="405" text-anchor="end" font-size="23" font-weight="700" fill="#c03f38">VDD_3.3 / VDD33</text>
+<text x="791" y="485" text-anchor="end" font-size="24" font-weight="700" fill="#ae7d0c">D2 / PF7</text>
+<text x="791" y="565" text-anchor="end" font-size="24" font-weight="700" fill="#256eb7">D1 / PF6</text>
+<text x="791" y="645" text-anchor="end" font-size="24" font-weight="700" fill="#34434d">GND</text>
+<text x="475" y="714" font-size="20">使用板上的 3.3V 電源腳</text>
+<text x="475" y="751" font-size="18" fill="#62756a">接腳位置為示意，非實體排針圖。</text>
+
+<rect x="1190" y="280" width="400" height="230" rx="15" fill="#176d92" stroke="#0d4a66" stroke-width="3"/>
+<text x="1390" y="315" text-anchor="middle" font-size="28" font-weight="700" fill="white">3.3V 相容超音波模組</text>
+<text x="1390" y="345" text-anchor="middle" font-size="19" fill="#daedf4">HC-SR04 系列：需核對實際版本</text>
+<circle cx="1274" cy="400" r="43" fill="#bfcdd3" stroke="#8aa2ad" stroke-width="4"/>
+<circle cx="1505" cy="400" r="43" fill="#bfcdd3" stroke="#8aa2ad" stroke-width="4"/>
+<circle cx="1274" cy="400" r="31" fill="#4a6672"/>
+<circle cx="1505" cy="400" r="31" fill="#4a6672"/>
+<text x="1250" y="488" text-anchor="middle" font-size="21" fill="white" font-weight="700">VCC</text>
+<text x="1330" y="488" text-anchor="middle" font-size="21" fill="white" font-weight="700">Trig</text>
+<text x="1410" y="488" text-anchor="middle" font-size="21" fill="white" font-weight="700">Echo</text>
+<text x="1490" y="488" text-anchor="middle" font-size="21" fill="white" font-weight="700">GND</text>
+<path d="M1250 505 V520 M1330 505 V520 M1410 505 V520 M1490 505 V520" stroke="#d1b369" stroke-width="7"/>
+
+<path d="M810 420 H1050 V550 H1250 V520" stroke="#c03f38" stroke-width="7" fill="none" stroke-linejoin="round"/>
+<path d="M810 500 H1010 V600 H1330 V520" stroke="#ae7d0c" stroke-width="7" fill="none" stroke-linejoin="round"/>
+<path d="M810 580 H970 V650 H1410 V520" stroke="#256eb7" stroke-width="7" fill="none" stroke-linejoin="round"/>
+<path d="M810 660 H930 V700 H1490 V520" stroke="#34434d" stroke-width="7" fill="none" stroke-linejoin="round"/>
+<g stroke="white" stroke-width="2">
+<circle cx="810" cy="420" r="8" fill="#c03f38"/><circle cx="1250" cy="520" r="7" fill="#c03f38"/>
+<circle cx="810" cy="500" r="8" fill="#ae7d0c"/><circle cx="1330" cy="520" r="7" fill="#ae7d0c"/>
+<circle cx="810" cy="580" r="8" fill="#256eb7"/><circle cx="1410" cy="520" r="7" fill="#256eb7"/>
+<circle cx="810" cy="660" r="8" fill="#34434d"/><circle cx="1490" cy="520" r="7" fill="#34434d"/>
+</g>
+<text x="872" y="400" font-size="21" fill="#c03f38" font-weight="700">3.3V 供電</text>
+<text x="1090" y="585" font-size="21" fill="#ae7d0c">Trig 觸發</text>
+<text x="1090" y="635" font-size="21" fill="#256eb7">Echo 回波</text>
+<text x="1090" y="686" font-size="21" fill="#34434d">共地</text>
+<text x="1190" y="759" font-size="21" font-weight="700">4 條杜邦線直連，無電阻、無麵包板</text>
+
+<rect x="60" y="824" width="1580" height="218" rx="15" fill="white" stroke="#d0ddcf"/>
+<text x="87" y="865" font-size="26" font-weight="700">材料</text>
+<text x="87" y="907" font-size="22">AMB82-MINI × 1、USB 線 × 1</text>
+<text x="87" y="945" font-size="22">符合上述條件的超音波模組 × 1</text>
+<text x="87" y="983" font-size="22">杜邦線 × 4（接頭依排針選擇）</text>
+<text x="650" y="865" font-size="26" font-weight="700">接線表</text>
+<text x="650" y="903" font-size="22" fill="#c03f38">VDD_3.3 → VCC</text>
+<text x="650" y="939" font-size="22" fill="#ae7d0c">D2 / PF7 → Trig</text>
+<text x="650" y="975" font-size="22" fill="#256eb7">D1 / PF6 ← Echo</text>
+<text x="650" y="1011" font-size="22" fill="#34434d">GND → GND</text>
+<text x="1120" y="865" font-size="26" font-weight="700">沿用原韌體與網頁</text>
+<text x="1120" y="907" font-size="22">Trig＝GPIO 2、Echo＝GPIO 1</text>
+<text x="1120" y="945" font-size="22">保留量距、取放、逾時提醒</text>
+<text x="1120" y="983" font-size="22">改供電接線，GPIO 程式不需改</text>
+<text x="60" y="1082" font-size="24" fill="#bc3e34" font-weight="700">此版 VCC 接 3.3V，V_USB（5V）不接模組。不可只移除電阻卻沿用原本 5V 供電。</text>
+<text x="60" y="1125" font-size="21">依課堂 PPT 第三頁設計；是否適用手上模組仍須核對規格／確認 Echo 電位，實機結果待測。</text>
+<text x="60" y="1160" font-size="19" fill="#65776b">設計版本 HW-DIRECT-3V3-01 · 保留原 5V 分壓版 · 詳見「3.3V直連版說明.md」</text>
+</g></svg>
