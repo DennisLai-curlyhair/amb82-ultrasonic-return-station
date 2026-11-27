@@ -15,7 +15,7 @@
 - [麵包板孔位接線圖](docs/breadboard-wiring.svg)／[可列印版](docs/麵包板接線示意圖.html)（同名 PDF、PNG）
 - [硬體實測紀錄表](docs/test-results-template.csv)
 
-**目前板上仍為 0.1.0；0.2.0 已編譯、測試通過，尚待重新燒錄。網頁可相容舊韌體並顯示門檻。已觀察到真實距離與操作回報，完整硬體驗收仍待完成。** 自動測試使用合成距離與隔離資料庫；不得當成真實量測結果。GitHub 與 YouTube 連結尚未建立，之後填入正式報告。
+**0.2.0 已編譯、測試並燒錄成功，使用者已回報重置。已有實際取走、放回及逾時紀錄；量尺精度與完整成功率驗收仍待補齊。** 自動測試使用合成距離與隔離資料庫；不得當成真實量測結果。GitHub 與示範影片連結見文末。
 
 ## 接線版本先確認
 
@@ -105,3 +105,9 @@ SQLite 位於 data/events.sqlite3，主機接收到合法事件後先交易提�
 - Realtek 官方範例： https://www.amebaiot.com.cn/zh/amebapro2-arduino-gpio-ultrasonic/
 - 本機 SDK 4.1.0：variants/ameba_amb82-mini/variant.cpp、variant.h，libraries/GPIO/examples/MeasureDistance_HCSR04_Ultrasonic。
 - HC-SR04 5V 規格： https://www.sparkfun.com/ultrasonic-distance-sensor-hc-sr04.html
+
+## 專案與示範影片
+
+- GitHub：https://github.com/DennisLai-curlyhair/amb82-ultrasonic-return-station
+- YouTube：https://youtu.be/Cz3JztaFFxo
+- 實作報告另存於本地 reports/；不放入程式倉庫。

@@ -12,16 +12,16 @@
   "firmware_build": {
     "path": "build/flash_ntz.bin",
     "bytes": 4788224,
-    "sha256": "c51c08433381fd2f6f34b0206614d17a9a64322609feae85731403bd0bb875a2",
+    "sha256": "803b96144bbd7f38225244c795ba495d7728765404111b40979c945a51c936c3",
     "build": "PASS",
     "board": "AMB82-MINI",
     "sdk": "Realtek AmebaPro2 4.1.0"
   },
   "manual_pdf_pages": 7,
-  "uploaded": false,
+  "uploaded": true,
   "hardware_verified": false,
   "limitations": [
     "Tests use synthetic data. Physical wiring, accuracy, LEDs and long-duration reliability await validation."
   ],
-  "test_note": "0.2.0 core regressions, 7 server tests and headless dashboard tests executed and passed. New firmware build passed. Physical board still runs 0.1.0; new algorithm has not been flashed or hardware-validated."
+  "test_note": "0.2.0 core regressions, 7 server tests and browser tests passed. Successful official upload output is saved. User reported RESET; later SQLite events include take, return and overdue operations. Event rows do not contain firmware version; formal accuracy and success-rate measurements are not complete."
 }

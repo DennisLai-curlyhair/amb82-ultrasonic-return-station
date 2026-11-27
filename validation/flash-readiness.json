@@ -1,13 +1,12 @@
 {
   "date": "2026-11-27",
   "project_version": "0.2.0-return-station",
-  "status": "compiled_tested_waiting_flash",
-  "upload_performed": false,
-  "board_running_version": "0.1.0",
+  "status": "uploaded_user_reported_reset",
+  "upload_performed": true,
   "firmware": {
     "path": "build/flash_ntz.bin",
     "bytes": 4788224,
-    "sha256": "c51c08433381fd2f6f34b0206614d17a9a64322609feae85731403bd0bb875a2",
+    "sha256": "803b96144bbd7f38225244c795ba495d7728765404111b40979c945a51c936c3",
     "build": "PASS",
     "board": "AMB82-MINI",
     "sdk": "Realtek AmebaPro2 4.1.0"
@@ -30,5 +29,15 @@
     "echo": 1
   },
   "serial_port": "COM4",
-  "previous_upload_record": "validation/flashed-0.1.0.json"
+  "previous_upload_record": "validation/flashed-0.1.0.json",
+  "uploaded_version": "0.2.0",
+  "last_verified_running_version": "0.1.0",
+  "upload": {
+    "port": "COM4",
+    "exit_code": 0,
+    "success_evidence": "upload success",
+    "log": "validation/upload-0.2.0-20261127.txt",
+    "reset_reported_by_user": true,
+    "post_reset_version_readback_verified": false
+  }
 }
