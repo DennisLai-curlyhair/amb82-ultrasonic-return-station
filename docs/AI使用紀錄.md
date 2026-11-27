@@ -40,3 +40,12 @@
 - 產出：麵包板俯視孔位 SVG、PNG、獨立 PDF，並加入原操作手冊。
 - 人工核對電路對應：第 11 排接 Echo 與 R1；第 17 排接 R1、R2 與 D1；第 23 排接 R2 與 GND。Trig 在第 8 排，與 Echo 分開。
 - 檢查：SVG 語法、獨立 PDF 1 頁及更新手冊 7 頁、圖片文字與接線位置。韌體雜湊未改變，不代表已做實體接線或硬體測試。
+
+
+## USB 供電完整電路圖（2026-11-27）
+
+- 使用者補充：電源由 AMB82 提供，其來源是 USB，需要完整電路圖。
+- 圖中加入電腦 USB → UART Micro USB → AMB82-MINI → V_USB → 麵包板正電源軌 → HC-SR04 VCC；所有 GND 共地。保留 Trig、Echo 分壓、麵包板排號及訊號方向。
+- 本圖為完整應用接線；開發板內部元件省略，不冒充 PCB 原理圖。
+- 核對：SVG 結構、獨立 PDF 1 頁、手冊 7 頁、PNG 排版及韌體雜湊未變；未進行實體電壓量測。
+- 官方 USB 供電與腳位參考：https://www.amebaiot.com.cn/en/amebapro2-amb82-mini-arduino-getting-started/

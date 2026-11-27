@@ -8,6 +8,7 @@
 
 - [接線與操作手冊](docs/接線與測試操作手冊.html)（也提供同名 PDF）
 - [完整測試流程](docs/測試流程.md)／[接線圖](docs/wiring.svg)／[放置示意](docs/mounting.svg)
+- [USB 供電完整電路圖](docs/complete-usb-circuit.svg)／[可列印版](docs/USB供電完整電路圖.html)（同名 PDF、PNG）
 - [麵包板孔位接線圖](docs/breadboard-wiring.svg)／[可列印版](docs/麵包板接線示意圖.html)（同名 PDF、PNG）
 - [硬體實測紀錄表](docs/test-results-template.csv)
 
@@ -17,6 +18,7 @@
 
 - AMB82-MINI（RTL8735B）、一般 5V HC-SR04、UART USB、麵包板、杜邦線、R1=2.2kΩ、R2=3.3kΩ、固定支架、平頂盒子。
 - GPIO 2 = D2/PF7，連 Trig；GPIO 1 = D1/PF6，連分壓後的 Echo 節點。數字是程式腳位，不是排針的實體第幾腳。
+- 唯一電源：電腦 USB → AMB82-MINI 的 UART Micro USB；由 V_USB → 麵包板 ＋軌 → HC-SR04 VCC，板上 GND → −軌 → 模組 GND。
 - HC-SR04 VCC → V_USB 5V，GND → GND；Echo → R1 → D1；D1 → R2 → GND。名義 5V 降為約 3.0V。切勿將 5V Echo 直接接 GPIO。
 - 教學的 1kΩ／2kΩ 分壓名義為 3.33V；本版選 2.2kΩ／3.3kΩ 保留電壓餘裕。以你實際模組規格為準；接線前斷電，確認模組 VCC 腳順序。
 - 若共用作業二的開發板，先移除占用 D1、D2 的 HX711 接線。作業三韌體會替換板上程式；原有作業二的檔案與資料庫不變。

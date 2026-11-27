@@ -1,4 +1,115 @@
-<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>作業三｜接線與測試操作手冊</title><style>@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font:14px/1.65 "Microsoft JhengHei",sans-serif;color:#183c31;margin:0}h1{font-size:29px}h2{font-size:22px;border-bottom:2px solid #24735f;padding-bottom:8px}h3{font-size:17px}p{margin:9px 0}section{break-after:page}section:last-child{break-after:auto}svg{width:100%;height:auto}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #becfc4;padding:8px;text-align:left}code,pre{background:#eef3ee;padding:8px;white-space:pre-wrap}small{color:#576b60}.tag{background:#e4f0e8;padding:12px;border-left:5px solid #24735f}a{color:#24735f}</style><body><section><small>物聯網作業三 · 2026-11-27 · v0.1.0</small><h1>有借有還<br>超音波智慧借還提醒站</h1><p>用 AMB82-MINI 與一組 HC-SR04，觀察固定放置區的工具盒是否被取走、多久還沒放回。</p><div class="tag">目前已完成程式、軟體測試與韌體編譯。尚未燒錄及實機驗收；本手冊不含虛構的量測結果。</div><h2>材料與擺放</h2><p>AMB82-MINI、一般 5V HC-SR04、R1=2.2kΩ、R2=3.3kΩ、麵包板、杜邦線、UART USB、固定支架、平頂盒子與量尺。</p><svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500"><rect width="1000" height="500" fill="#f2f5ef"/><g font-family="Microsoft JhengHei" fill="#173b32"><text x="40" y="50" font-size="28">放置示意｜固定支架，感測器正對平面</text><path d="M140 420 V100 H470" fill="none" stroke="#537464" stroke-width="15"/><rect x="420" y="100" width="100" height="50" fill="#24735f"/><text x="550" y="130" font-size="22">超音波模組朝下</text><path d="M470 150 V280" stroke="#277aba" stroke-width="3" stroke-dasharray="8 5"/><path d="M440 150 L400 280 M500 150 L540 280" stroke="#277aba" stroke-dasharray="5 5"/><rect x="350" y="280" width="240" height="140" fill="#d1b588" stroke="#876b43" stroke-width="3"/><text x="380" y="350" font-size="24">平頂工具盒</text><path d="M50 425 H950" stroke="#173b32" stroke-width="8"/><path d="M700 150 V420" stroke="#277aba" stroke-width="3"/><text x="720" y="245" font-size="21">空位距離約 30 cm</text><text x="720" y="280" font-size="18">盒高建議 8–15 cm</text><text x="40" y="475" font-size="19">把盒子放在感測器正下方；支架不可晃動。設定空位前，先移開盒子與雙手。</text></g></svg><p>支架約 30 cm 高，盒高約 8–15 cm。表面朝向感測器、固定擺放位置。小物件、布料、斜面可能回波不穩；系統無法辨識物品或人員身分。</p></section><section><h2>1. 接線圖：先斷電再接線</h2><svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760"><rect width="1200" height="760" fill="#f2f5ef"/><g font-family="Microsoft JhengHei, sans-serif" fill="#173b32"><text x="55" y="60" font-size="30" font-weight="bold">作業三｜HC-SR04（5V）與 AMB82-MINI 接線示意</text><text x="55" y="100" font-size="18">依板上腳位標示接線；下圖不是實體排針位置圖。接線時先拔掉 USB 電源。</text><rect x="70" y="160" width="300" height="380" rx="18" fill="white" stroke="#24735f" stroke-width="3"/><text x="100" y="205" font-size="27">AMB82-MINI</text><text x="100" y="270" font-size="21">V_USB（5V）</text><text x="100" y="350" font-size="21">D2 / PF7（Trig 輸出）</text><text x="100" y="430" font-size="21">D1 / PF6（Echo 輸入）</text><text x="100" y="510" font-size="21">GND</text><rect x="865" y="160" width="265" height="380" rx="18" fill="white" stroke="#24735f" stroke-width="3"/><text x="890" y="205" font-size="27">HC-SR04</text><text x="895" y="270" font-size="22">VCC（5V）</text><text x="895" y="350" font-size="22">Trig</text><text x="895" y="430" font-size="22">Echo（5V 脈衝）</text><text x="895" y="510" font-size="22">GND</text></g><g fill="none" stroke-width="4"><path d="M370 265 H865" stroke="#c44436"/><path d="M370 345 H865" stroke="#b49021"/><path d="M370 425 H665 M665 425 H700 M780 425 H865" stroke="#277aba"/><path d="M370 505 H865" stroke="#303d38"/><path d="M665 425 V445 M665 485 V505" stroke="#277aba"/></g><rect x="700" y="412" width="80" height="26" fill="#eddab7" stroke="#775523" stroke-width="2"/><rect x="653" y="445" width="24" height="40" fill="#eddab7" stroke="#775523" stroke-width="2"/><circle cx="665" cy="425" r="7" fill="#277aba"/><circle cx="665" cy="505" r="6" fill="#303d38"/><g font-family="Microsoft JhengHei, sans-serif" font-size="18" fill="#173b32"><text x="700" y="395">R1：2.2 kΩ</text><text x="495" y="475">R2：3.3 kΩ</text><text x="440" y="565">Echo → R1 → ● → D1；● 同時經 R2 接 GND</text><text x="55" y="625" font-size="22" font-weight="bold">分壓：5 × 3.3 ÷ (2.2 + 3.3) ≈ 3.0V</text><text x="55" y="665">不要把 5V Echo 直接接 D1。V_USB 是電源腳，不是 D 腳；不得把 5V 接入 VDD_3.3。</text><text x="55" y="700">本版只需 UART USB；不需 OTG。HC-SR04 四個腳的位置以模組絲印為準，勿依圖猜左右。</text><text x="55" y="735">若手上是支援 3.3V 的改版模組，仍須先核對其規格。所有接地須共地。</text></g></svg><table><tr><th>HC-SR04</th><th>AMB82-MINI</th></tr><tr><td>VCC</td><td>V_USB（5V 電源腳，不是 GPIO）</td></tr><tr><td>GND</td><td>GND，共地</td></tr><tr><td>Trig</td><td>D2／PF7，程式腳位 2</td></tr><tr><td>Echo</td><td>經 R1／R2 分壓後接 D1／PF6，程式腳位 1</td></tr></table><p>圖為電氣示意，不是排針位置圖，請按板上與模組絲印接線。若沿用作業二開發板，先移除占用 D1、D2 的 HX711 接線。</p><p>一般 HC-SR04 是 5V；不可直接把 5V Echo 接 GPIO，也不可把 5V 接到 VDD_3.3。本版使用 3.0V 分壓，與教學的 1k／2k 名義 3.33V 配法不同。接線前核對你手上的實際模組版本。</p></section><section><h2>1-1. 麵包板孔位接線圖</h2><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600"><g font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><title>作業三｜接線與測試操作手冊</title><style>@page{size:A4;margin:14mm}*{box-sizing:border-box}body{font:14px/1.65 "Microsoft JhengHei",sans-serif;color:#183c31;margin:0}h1{font-size:29px}h2{font-size:22px;border-bottom:2px solid #24735f;padding-bottom:8px}h3{font-size:17px}p{margin:9px 0}section{break-after:page}section:last-child{break-after:auto}svg{width:100%;height:auto}table{border-collapse:collapse;width:100%;margin:12px 0}td,th{border:1px solid #becfc4;padding:8px;text-align:left}code,pre{background:#eef3ee;padding:8px;white-space:pre-wrap}small{color:#576b60}.tag{background:#e4f0e8;padding:12px;border-left:5px solid #24735f}a{color:#24735f}</style><body><section><small>物聯網作業三 · 2026-11-27 · v0.1.0</small><h1>有借有還<br>超音波智慧借還提醒站</h1><p>用 AMB82-MINI 與一組 HC-SR04，觀察固定放置區的工具盒是否被取走、多久還沒放回。</p><div class="tag">目前已完成程式、軟體測試與韌體編譯。尚未燒錄及實機驗收；本手冊不含虛構的量測結果。</div><h2>材料與擺放</h2><p>AMB82-MINI、一般 5V HC-SR04、R1=2.2kΩ、R2=3.3kΩ、麵包板、杜邦線、UART USB、固定支架、平頂盒子與量尺。</p><svg xmlns="http://www.w3.org/2000/svg" width="1000" height="500"><rect width="1000" height="500" fill="#f2f5ef"/><g font-family="Microsoft JhengHei" fill="#173b32"><text x="40" y="50" font-size="28">放置示意｜固定支架，感測器正對平面</text><path d="M140 420 V100 H470" fill="none" stroke="#537464" stroke-width="15"/><rect x="420" y="100" width="100" height="50" fill="#24735f"/><text x="550" y="130" font-size="22">超音波模組朝下</text><path d="M470 150 V280" stroke="#277aba" stroke-width="3" stroke-dasharray="8 5"/><path d="M440 150 L400 280 M500 150 L540 280" stroke="#277aba" stroke-dasharray="5 5"/><rect x="350" y="280" width="240" height="140" fill="#d1b588" stroke="#876b43" stroke-width="3"/><text x="380" y="350" font-size="24">平頂工具盒</text><path d="M50 425 H950" stroke="#173b32" stroke-width="8"/><path d="M700 150 V420" stroke="#277aba" stroke-width="3"/><text x="720" y="245" font-size="21">空位距離約 30 cm</text><text x="720" y="280" font-size="18">盒高建議 8–15 cm</text><text x="40" y="475" font-size="19">把盒子放在感測器正下方；支架不可晃動。設定空位前，先移開盒子與雙手。</text></g></svg><p>支架約 30 cm 高，盒高約 8–15 cm。表面朝向感測器、固定擺放位置。小物件、布料、斜面可能回波不穩；系統無法辨識物品或人員身分。</p></section><section><h2>1. 接線圖：先斷電再接線</h2><svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1260" viewBox="0 0 1800 1260">
+<defs>
+ <marker id="red-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#c63f3b"/></marker>
+ <marker id="yellow-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#b18515"/></marker>
+ <marker id="blue-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" fill="#2a71b6"/></marker>
+</defs>
+<rect width="1800" height="1260" fill="#f5f7f2"/>
+<g font-family="Microsoft JhengHei, Noto Sans TC, sans-serif" fill="#1d4038">
+ <rect width="1800" height="150" fill="#173f35"/>
+ <text x="65" y="58" font-size="23" fill="#b6d5bd">物聯網作業三 / 有借有還：超音波智慧借還提醒站</text>
+ <text x="65" y="115" font-size="40" font-weight="700" fill="white">完整應用電路圖：USB → AMB82-MINI → HC-SR04</text>
+ <rect x="65" y="177" width="1670" height="64" rx="12" fill="#e1eee3"/>
+ <text x="93" y="218" font-size="25" font-weight="700">唯一電源為電腦 USB；由開發板 V_USB 腳引出 5V，經麵包板供電給超音波模組。</text>
+
+ <!-- Computer and one USB cable. Cable includes VBUS, GND and data, not a single electrical net. -->
+ <text x="175" y="306" text-anchor="middle" font-size="28" font-weight="700">電腦 USB</text>
+ <rect x="65" y="335" width="220" height="145" rx="12" fill="#dee7e0" stroke="#6a8a7c" stroke-width="3"/>
+ <rect x="81" y="351" width="188" height="109" rx="5" fill="#eef4ef"/>
+ <text x="175" y="398" text-anchor="middle" font-size="21">網頁監控</text>
+ <text x="175" y="431" text-anchor="middle" font-size="17">localhost:8090</text>
+ <path d="M175 480 V506 M119 510 H231" fill="none" stroke="#6a8a7c" stroke-width="10"/>
+ <path d="M285 406 H400" fill="none" stroke="#6b7780" stroke-width="15"/>
+ <text x="343" y="362" text-anchor="middle" font-size="19">USB 線</text>
+ <text x="65" y="562" font-size="23" font-weight="700">同一條 USB 線包含</text>
+ <text x="65" y="603" font-size="22" fill="#c63f3b">• 5V 電源（VBUS）</text>
+ <text x="65" y="642" font-size="22">• GND 接地</text>
+ <text x="65" y="681" font-size="22" fill="#2a71b6">• USB 資料傳輸</text>
+ <text x="65" y="741" font-size="21">接開發板 UART USB 孔</text>
+ <text x="65" y="778" font-size="21">本專案不需要接 OTG</text>
+ <text x="65" y="842" font-size="19" fill="#64766c">灰色粗線代表整條 USB 線，</text>
+ <text x="65" y="873" font-size="19" fill="#64766c">不代表把電源與訊號短接。</text>
+
+ <!-- Board block: external application schematic, not an invented PCB schematic. -->
+ <rect x="400" y="270" width="350" height="660" rx="20" fill="white" stroke="#387d65" stroke-width="3"/>
+ <text x="575" y="316" text-anchor="middle" font-size="30" font-weight="700">AMB82-MINI</text>
+ <text x="575" y="350" text-anchor="middle" font-size="20" fill="#64766c">USB 供電 / GPIO 3.3V 邏輯</text>
+ <rect x="385" y="381" width="40" height="50" rx="4" fill="#c5cdd0" stroke="#6b7780" stroke-width="3"/>
+ <text x="445" y="408" font-size="22" font-weight="700">UART Micro USB</text>
+ <rect x="436" y="442" width="278" height="166" rx="12" fill="#edf4ee"/>
+ <text x="458" y="480" font-size="21">板上供電與 USB–UART</text>
+ <text x="458" y="516" font-size="21">USB 電源引至 V_USB</text>
+ <text x="458" y="552" font-size="21">USB GND 與板上共地</text>
+ <text x="458" y="588" font-size="18" fill="#64766c">內部元件及配線省略</text>
+ <text x="725" y="638" text-anchor="end" font-size="22" fill="#c63f3b" font-weight="700">V_USB（5V）</text>
+ <text x="725" y="711" text-anchor="end" font-size="22" fill="#a27b0e" font-weight="700">D2 / PF7（輸出）</text>
+ <text x="725" y="784" text-anchor="end" font-size="22" fill="#2a71b6" font-weight="700">D1 / PF6（輸入）</text>
+ <text x="725" y="862" text-anchor="end" font-size="22" font-weight="700">GND</text>
+ <text x="575" y="908" text-anchor="middle" font-size="18" fill="#64766c">接腳依名稱；圖中不是排針位置</text>
+
+ <!-- Breadboard connections drawn electrically; terminal row mapping matches breadboard-wiring.svg. -->
+ <rect x="810" y="270" width="600" height="660" rx="18" fill="#fbfcf9" stroke="#9ab2a1" stroke-width="2" stroke-dasharray="9 7"/>
+ <text x="835" y="310" font-size="28" font-weight="700">麵包板：分配電源與分壓</text>
+ <text x="835" y="346" font-size="19" fill="#64766c">有實心圓點處相接；轉彎不另加元件</text>
+
+ <!-- Sensor block -->
+ <rect x="1470" y="270" width="265" height="660" rx="20" fill="#eaf2f7" stroke="#52849f" stroke-width="3"/>
+ <text x="1602" y="316" text-anchor="middle" font-size="29" font-weight="700">HC-SR04</text>
+ <text x="1602" y="349" text-anchor="middle" font-size="20">一般 5V 版本</text>
+ <circle cx="1550" cy="410" r="35" fill="#c0ced5" stroke="#7595a4" stroke-width="4"/>
+ <circle cx="1655" cy="410" r="35" fill="#c0ced5" stroke="#7595a4" stroke-width="4"/>
+ <text x="1492" y="501" font-size="23" fill="#c63f3b" font-weight="700">VCC（5V）</text>
+ <text x="1492" y="601" font-size="23" fill="#a27b0e" font-weight="700">Trig（輸入）</text>
+ <text x="1492" y="706" font-size="23" fill="#d26b28" font-weight="700">Echo（輸出）</text>
+ <text x="1492" y="862" font-size="23" font-weight="700">GND</text>
+ <text x="1602" y="908" text-anchor="middle" font-size="18" fill="#64766c">接腳依模組絲印</text>
+
+ <!-- Four external connections. Power and Trig rise to parallel lanes before divider. -->
+ <path d="M750 650 H790 V495 H1470" fill="none" stroke="#c63f3b" stroke-width="5"/>
+ <path d="M750 723 H805 V595 H1470" fill="none" stroke="#b18515" stroke-width="5"/>
+ <path d="M750 796 H950 V700 H1120" fill="none" stroke="#2a71b6" stroke-width="5"/>
+ <path d="M1240 700 H1470" fill="none" stroke="#d26b28" stroke-width="5"/>
+ <path d="M750 875 H1470" fill="none" stroke="#34434d" stroke-width="5"/>
+ <rect x="1120" y="683" width="120" height="34" fill="#f1e2bf" stroke="#866c38" stroke-width="3"/>
+ <text x="1180" y="657" text-anchor="middle" font-size="22" font-weight="700">R1：2.2 kΩ</text>
+ <path d="M1020 700 V755 M1020 821 V875" fill="none" stroke="#34434d" stroke-width="5"/>
+ <rect x="1003" y="755" width="34" height="66" fill="#f1e2bf" stroke="#866c38" stroke-width="3"/>
+ <text x="1070" y="789" font-size="22" font-weight="700">R2：3.3 kΩ</text>
+ <circle cx="1020" cy="700" r="8" fill="#2a71b6"/>
+ <circle cx="1020" cy="875" r="8" fill="#34434d"/>
+ <path d="M1320 875 V897 M1299 897 H1341 M1305 905 H1335 M1313 913 H1327" fill="none" stroke="#34434d" stroke-width="3"/>
+ <text x="1345" y="911" font-size="18">共地</text>
+ <g fill="white" stroke-width="3">
+  <circle cx="750" cy="650" r="6" stroke="#c63f3b"/><circle cx="1470" cy="495" r="6" stroke="#c63f3b"/>
+  <circle cx="750" cy="723" r="6" stroke="#b18515"/><circle cx="1470" cy="595" r="6" stroke="#b18515"/>
+  <circle cx="750" cy="796" r="6" stroke="#2a71b6"/><circle cx="1470" cy="700" r="6" stroke="#d26b28"/>
+  <circle cx="750" cy="875" r="6" stroke="#34434d"/><circle cx="1470" cy="875" r="6" stroke="#34434d"/>
+ </g>
+ <path d="M1060 495 H1130" stroke="#c63f3b" stroke-width="3" marker-end="url(#red-arrow)"/>
+ <path d="M1060 595 H1130" stroke="#b18515" stroke-width="3" marker-end="url(#yellow-arrow)"/>
+ <path d="M1090 700 H1050" stroke="#2a71b6" stroke-width="3" marker-end="url(#blue-arrow)"/>
+ <text x="855" y="420" font-size="24" font-weight="700" fill="#c63f3b">＋電源軌：由 AMB V_USB 提供 5V</text>
+ <text x="855" y="456" font-size="20" fill="#64766c">USB → 開發板 → ＋軌 → 模組 VCC</text>
+ <text x="855" y="559" font-size="21" fill="#a27b0e">觸發訊號：D2 → 第 8 排 → Trig</text>
+ <text x="1275" y="675" font-size="20" fill="#d26b28">第 11 排</text>
+ <text x="835" y="672" font-size="20" fill="#2a71b6">第 17 排</text>
+ <text x="835" y="738" font-size="18" fill="#2a71b6">高電位約 3.0V</text>
+ <text x="1070" y="837" font-size="19">第 23 排 → −電源軌</text>
+
+ <!-- Summary and caution -->
+ <rect x="65" y="969" width="805" height="174" rx="16" fill="white" stroke="#ccdbce"/>
+ <text x="90" y="1009" font-size="26" font-weight="700">只有四條線接到開發板</text>
+ <text x="90" y="1051" font-size="23">V_USB → ＋軌；GND → −軌</text>
+ <text x="90" y="1089" font-size="23">D2 → Trig；D1 → R1 與 R2 中間的接點</text>
+ <text x="90" y="1123" font-size="19" fill="#64766c">＋軌與 −軌不可短接；需確認麵包板電源軌是否分段。</text>
+ <rect x="895" y="969" width="840" height="174" rx="16" fill="#eaf2fa" stroke="#bfd0e0"/>
+ <text x="922" y="1009" font-size="26" font-weight="700">Echo 分壓：保護 3.3V GPIO 輸入</text>
+ <text x="922" y="1051" font-size="23">Echo → R1（2.2kΩ）→ ● → D1</text>
+ <text x="922" y="1089" font-size="23">　　　　　　　　　　 ● → R2（3.3kΩ）→ GND</text>
+ <text x="922" y="1123" font-size="21" fill="#2a71b6">Echo 為 5V 時：5 × 3.3 ÷ (2.2 + 3.3) ≈ 3.0V</text>
+ <text x="65" y="1187" font-size="23" fill="#bc3e38" font-weight="700">先斷電接線。5V 不可接到 VDD_3.3／VDD33；Echo 不可直接接 D1；本圖不另接外部電源。</text>
+ <text x="65" y="1227" font-size="19" fill="#64766c">應用電路示意，板內電路省略。與麵包板孔位圖配合使用；依 Realtek 官方 USB 供電與腳位說明核對。實機仍待驗證。</text>
+</g></svg><table><tr><th>HC-SR04</th><th>AMB82-MINI</th></tr><tr><td>VCC</td><td>V_USB（5V 電源腳，不是 GPIO）</td></tr><tr><td>GND</td><td>GND，共地</td></tr><tr><td>Trig</td><td>D2／PF7，程式腳位 2</td></tr><tr><td>Echo</td><td>經 R1／R2 分壓後接 D1／PF6，程式腳位 1</td></tr></table><p>圖為電氣示意，不是排針位置圖，請按板上與模組絲印接線。若沿用作業二開發板，先移除占用 D1、D2 的 HX711 接線。</p><p>一般 HC-SR04 是 5V；不可直接把 5V Echo 接 GPIO，也不可把 5V 接到 VDD_3.3。本版使用 3.0V 分壓，與教學的 1k／2k 名義 3.33V 配法不同。接線前核對你手上的實際模組版本。</p></section><section><h2>1-1. 麵包板孔位接線圖</h2><svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1600" viewBox="0 0 1600 1600"><g font-family="Microsoft JhengHei, Noto Sans TC, sans-serif">
 <rect x="0" y="0" width="1600" height="1600" rx="0" fill="#f4f6f0" stroke="none"/>
 <rect x="0" y="0" width="1600" height="152" rx="0" fill="#163e34" stroke="none"/>
 <text x="65" y="58" font-size="23" fill="#b5d9bc" text-anchor="start" font-weight="400">物聯網作業三  /  AMB82-MINI × HC-SR04</text>
