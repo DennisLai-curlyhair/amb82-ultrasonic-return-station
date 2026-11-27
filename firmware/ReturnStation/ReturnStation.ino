@@ -1,9 +1,16 @@
+// AMB82-MINI Return Station -- supports both documented wiring variants.
+// Direct 3.3V: sensor VCC -> VDD33, GND -> GND, Trig -> D2, Echo -> D1.
+// Use direct wiring ONLY with a sensor verified for 3.3V supply and Echo logic.
+// 5V sensor: VCC -> V_USB; Echo MUST use the documented 2.2k/3.3k divider.
+// Power selection is physical wiring; this firmware cannot select or detect VCC.
+// GPIO numbers below are Arduino pin IDs, not physical header positions.
 #include "StationCore.h"
 #include <stdlib.h>
 #include <ctype.h>
 static station::Core core;
-static const int TRIG_PIN=2,ECHO_PIN=1; // D2/PF7 and D1/PF6, NOT header positions
-static char bootId[33],command[120],lastId[33]={},lastAction[20]={};
+static const int TRIG_PIN = 2; // D2 / PF7 -> sensor Trig
+static const int ECHO_PIN = 1; // D1 / PF6 <- 3.3V-safe Echo signal
+static char bootId[33],command[120],lastId[33]={};
 static unsigned commandLen=0;static bool overflow=false;
 static const char* lastResult="";
 static void reply(const char* id,const char* result){Serial.print("@ACK {\"boot\":\"");Serial.print(bootId);Serial.print("\",\"id\":\"");Serial.print(id);Serial.print("\",\"result\":\"");Serial.print(result);Serial.println("\"}");}

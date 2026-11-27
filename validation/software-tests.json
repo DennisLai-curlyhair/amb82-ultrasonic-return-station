@@ -14,12 +14,14 @@
     "board": "AMB82-MINI",
     "status": "PASS",
     "bytes": 4788224,
-    "sha256": "db3fd525cd9840c536b38c1e0e31a4b6eb39285787656cb7dbfaadfe34b7d2eb"
+    "sha256": "7a0d14830b9e4ad102bca0cf7dabbfa1b060613c91dac006dc1bcf2f47a1fa5d",
+    "last_build_date": "2026-11-27"
   },
   "manual_pdf_pages": 7,
   "uploaded": false,
   "hardware_verified": false,
   "limitations": [
     "Tests use synthetic data. Physical wiring, accuracy, LEDs and long-duration reliability await validation."
-  ]
+  ],
+  "test_note": "Existing core, server and browser test results retained: tested core/app/tests are unchanged since 0196e8d. Current sketch changes are wiring comments, equivalent pin declarations and removal of an unused variable. Firmware recompiled successfully; no physical upload or measurement."
 }

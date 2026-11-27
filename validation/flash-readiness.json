@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Taipei",
+  "project_version": "0.1.0-return-station",
+  "status": "software_prepared_not_uploaded",
+  "firmware": {
+    "path": "build/flash_ntz.bin",
+    "bytes": 4788224,
+    "sha256": "7a0d14830b9e4ad102bca0cf7dabbfa1b060613c91dac006dc1bcf2f47a1fa5d",
+    "build": "PASS",
+    "board": "AMB82-MINI",
+    "sdk": "Realtek AmebaPro2 4.1.0"
+  },
+  "source_hashes": {
+    "firmware/ReturnStation/ReturnStation.ino": "1a5604e8abb1d18ed7a47b0c2bd99dfeb3f5bb7217417462215f2679a167da05",
+    "firmware/ReturnStation/StationCore.h": "42c6c09d9800232914f56985a69a3f15b29675cd55ba933e754101460cc9e641",
+    "Build.ps1": "195ff7c0d304fe387a82eb0e36eb786ee82a8cbdaa38a25471cf195b56d8c7fa"
+  },
+  "pins": {
+    "trig": 2,
+    "echo": 1
+  },
+  "serial_port_observed": {
+    "port": "COM4",
+    "description": "USB-SERIAL CH340",
+    "vid_pid": "1A86:7523",
+    "opened": false,
+    "note": "Enumeration only; not a board identity or BOOT-mode verification."
+  },
+  "upload_performed": false,
+  "sensor_3v3_compatibility": "unverified: user supplied HC-SR04 label only",
+  "hardware_test": "not_performed",
+  "prior_tests": {
+    "core": "PASS",
+    "server_tests_passed": 7,
+    "browser": "PASS",
+    "repeated_this_revision": false,
+    "core_app_tests_unchanged_since": "0196e8d"
+  },
+  "website": "http://localhost:8090"
+}

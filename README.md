@@ -6,6 +6,8 @@
 
 ## 先看這兩份文件
 
+- [韌體與燒錄說明](firmware/README.md)／[燒錄準備紀錄](validation/flash-readiness.json)
+
 - [接線與操作手冊](docs/接線與測試操作手冊.html)（也提供同名 PDF）
 - [完整測試流程](docs/測試流程.md)／[接線圖](docs/wiring.svg)／[放置示意](docs/mounting.svg)
 - [USB 完整麵包板接線圖](docs/usb-breadboard-wiring.svg)／[列印版](docs/USB供電完整麵包板接線圖.html)（含電腦、開發板與插孔，同名 PDF、PNG）
