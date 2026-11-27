@@ -1,0 +1,280 @@
+{
+  "observed_at": "2026-11-27T14:45:35+08:00",
+  "website": "http://localhost:8090",
+  "port": "COM4",
+  "application_boot_verified": true,
+  "all_samples_fresh": true,
+  "samples": [
+    {
+      "connected": true,
+      "fresh": true,
+      "age_s": 0.1,
+      "state": {
+        "protocol": 1,
+        "boot": "5ec70eb05d15c12928dc4ad2637d7e11",
+        "ms": 85361,
+        "status": "SENSOR_ERROR",
+        "raw_cm": null,
+        "filtered_cm": null,
+        "baseline_cm": null,
+        "reminder_s": 10,
+        "loan_ms": null,
+        "cal_progress": 0,
+        "cal_result": "IDLE",
+        "pending_events": 0,
+        "evicted_events": 0
+      },
+      "error": "",
+      "port": "COM4"
+    },
+    {
+      "connected": true,
+      "fresh": true,
+      "age_s": 0.1,
+      "state": {
+        "protocol": 1,
+        "boot": "5ec70eb05d15c12928dc4ad2637d7e11",
+        "ms": 86365,
+        "status": "SENSOR_ERROR",
+        "raw_cm": null,
+        "filtered_cm": null,
+        "baseline_cm": null,
+        "reminder_s": 10,
+        "loan_ms": null,
+        "cal_progress": 0,
+        "cal_result": "IDLE",
+        "pending_events": 0,
+        "evicted_events": 0
+      },
+      "error": "",
+      "port": "COM4"
+    },
+    {
+      "connected": true,
+      "fresh": true,
+      "age_s": 0.1,
+      "state": {
+        "protocol": 1,
+        "boot": "5ec70eb05d15c12928dc4ad2637d7e11",
+        "ms": 87369,
+        "status": "SENSOR_ERROR",
+        "raw_cm": null,
+        "filtered_cm": null,
+        "baseline_cm": null,
+        "reminder_s": 10,
+        "loan_ms": null,
+        "cal_progress": 0,
+        "cal_result": "IDLE",
+        "pending_events": 0,
+        "evicted_events": 0
+      },
+      "error": "",
+      "port": "COM4"
+    },
+    {
+      "connected": true,
+      "fresh": true,
+      "age_s": 0.1,
+      "state": {
+        "protocol": 1,
+        "boot": "5ec70eb05d15c12928dc4ad2637d7e11",
+        "ms": 88373,
+        "status": "SENSOR_ERROR",
+        "raw_cm": null,
+        "filtered_cm": null,
+        "baseline_cm": null,
+        "reminder_s": 10,
+        "loan_ms": null,
+        "cal_progress": 0,
+        "cal_result": "IDLE",
+        "pending_events": 0,
+        "evicted_events": 0
+      },
+      "error": "",
+      "port": "COM4"
+    },
+    {
+      "connected": true,
+      "fresh": true,
+      "age_s": 0.2,
+      "state": {
+        "protocol": 1,
+        "boot": "5ec70eb05d15c12928dc4ad2637d7e11",
+        "ms": 89377,
+        "status": "SENSOR_ERROR",
+        "raw_cm": null,
+        "filtered_cm": null,
+        "baseline_cm": null,
+        "reminder_s": 10,
+        "loan_ms": null,
+        "cal_progress": 0,
+        "cal_result": "IDLE",
+        "pending_events": 0,
+        "evicted_events": 0
+      },
+      "error": "",
+      "port": "COM4"
+    },
+    {
+      "connected": true,
+      "fresh": true,
+      "age_s": 0.2,
+      "state": {
+        "protocol": 1,
+        "boot": "5ec70eb05d15c12928dc4ad2637d7e11",
+        "ms": 90381,
+        "status": "SENSOR_ERROR",
+        "raw_cm": null,
+        "filtered_cm": null,
+        "baseline_cm": null,
+        "reminder_s": 10,
+        "loan_ms": null,
+        "cal_progress": 0,
+        "cal_result": "IDLE",
+        "pending_events": 0,
+        "evicted_events": 0
+      },
+      "error": "",
+      "port": "COM4"
+    },
+    {
+      "connected": true,
+      "fresh": true,
+      "age_s": 0.1,
+      "state": {
+        "protocol": 1,
+        "boot": "5ec70eb05d15c12928dc4ad2637d7e11",
+        "ms": 91385,
+        "status": "SENSOR_ERROR",
+        "raw_cm": null,
+        "filtered_cm": null,
+        "baseline_cm": null,
+        "reminder_s": 10,
+        "loan_ms": null,
+        "cal_progress": 0,
+        "cal_result": "IDLE",
+        "pending_events": 0,
+        "evicted_events": 0
+      },
+      "error": "",
+      "port": "COM4"
+    },
+    {
+      "connected": true,
+      "fresh": true,
+      "age_s": 0.2,
+      "state": {
+        "protocol": 1,
+        "boot": "5ec70eb05d15c12928dc4ad2637d7e11",
+        "ms": 92389,
+        "status": "SENSOR_ERROR",
+        "raw_cm": null,
+        "filtered_cm": null,
+        "baseline_cm": null,
+        "reminder_s": 10,
+        "loan_ms": null,
+        "cal_progress": 0,
+        "cal_result": "IDLE",
+        "pending_events": 0,
+        "evicted_events": 0
+      },
+      "error": "",
+      "port": "COM4"
+    },
+    {
+      "connected": true,
+      "fresh": true,
+      "age_s": 0.2,
+      "state": {
+        "protocol": 1,
+        "boot": "5ec70eb05d15c12928dc4ad2637d7e11",
+        "ms": 93393,
+        "status": "SENSOR_ERROR",
+        "raw_cm": null,
+        "filtered_cm": null,
+        "baseline_cm": null,
+        "reminder_s": 10,
+        "loan_ms": null,
+        "cal_progress": 0,
+        "cal_result": "IDLE",
+        "pending_events": 0,
+        "evicted_events": 0
+      },
+      "error": "",
+      "port": "COM4"
+    },
+    {
+      "connected": true,
+      "fresh": true,
+      "age_s": 0.2,
+      "state": {
+        "protocol": 1,
+        "boot": "5ec70eb05d15c12928dc4ad2637d7e11",
+        "ms": 94397,
+        "status": "SENSOR_ERROR",
+        "raw_cm": null,
+        "filtered_cm": null,
+        "baseline_cm": null,
+        "reminder_s": 10,
+        "loan_ms": null,
+        "cal_progress": 0,
+        "cal_result": "IDLE",
+        "pending_events": 0,
+        "evicted_events": 0
+      },
+      "error": "",
+      "port": "COM4"
+    },
+    {
+      "connected": true,
+      "fresh": true,
+      "age_s": 0.2,
+      "state": {
+        "protocol": 1,
+        "boot": "5ec70eb05d15c12928dc4ad2637d7e11",
+        "ms": 95401,
+        "status": "SENSOR_ERROR",
+        "raw_cm": null,
+        "filtered_cm": null,
+        "baseline_cm": null,
+        "reminder_s": 10,
+        "loan_ms": null,
+        "cal_progress": 0,
+        "cal_result": "IDLE",
+        "pending_events": 0,
+        "evicted_events": 0
+      },
+      "error": "",
+      "port": "COM4"
+    },
+    {
+      "connected": true,
+      "fresh": true,
+      "age_s": 0.2,
+      "state": {
+        "protocol": 1,
+        "boot": "5ec70eb05d15c12928dc4ad2637d7e11",
+        "ms": 96405,
+        "status": "SENSOR_ERROR",
+        "raw_cm": null,
+        "filtered_cm": null,
+        "baseline_cm": null,
+        "reminder_s": 10,
+        "loan_ms": null,
+        "cal_progress": 0,
+        "cal_result": "IDLE",
+        "pending_events": 0,
+        "evicted_events": 0
+      },
+      "error": "",
+      "port": "COM4"
+    }
+  ],
+  "valid_distance_samples": 0,
+  "distance_range_cm": null,
+  "events_seen": [
+    "SENSOR_ERROR"
+  ],
+  "calibration_sent": false,
+  "sensor_accuracy_verified": false
+}

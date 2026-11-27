@@ -81,3 +81,10 @@
 - 查閱本機 Realtek SDK platform.txt，改用相同參數的官方 image_windows.exe，加入編譯檔與工具暫存映像 SHA256 一致性檢查；保留編譯與完整成功標記檢查。
 - COM4 第二次上傳完成，官方工具回報 upload success、程序 exit code 0。紀錄保存於 validation/upload-20261127.txt，校驗值見 flash-readiness.json。
 - 尚待使用者按 RESET，之後驗證程式啟動、USB 資料及實際超音波量測。燒錄成功不代表已確認 HC-SR04 的 3.3V 相容性。
+
+
+## 重置後啟動觀察（2026-11-27）
+
+- 使用者表示已重置。啟動 localhost:8090 並連接 COM4，確認網站 HTTP 200 及真實板端 protocol 1 回報。
+- 約 11 秒內連續 12 次觀察均為 fresh，板端 millis 持續增加；目前 12 次 raw_cm 都為 null，狀態 SENSOR_ERROR，未收到有效距離。
+- 已開啟瀏覽器，保留服務運作；未自動設定空位或假設感測器已接妥。詢問接線及目標擺放，待使用者確認後繼續硬體驗證。資料見 validation/boot-check-20261127.json。

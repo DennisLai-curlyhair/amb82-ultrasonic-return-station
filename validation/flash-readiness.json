@@ -2,7 +2,7 @@
   "date": "2026-11-27",
   "timezone": "Asia/Taipei",
   "project_version": "0.1.0-return-station",
-  "status": "uploaded_waiting_reset",
+  "status": "running_sensor_validation_pending",
   "firmware": {
     "path": "build/flash_ntz.bin",
     "bytes": 4788224,
@@ -29,7 +29,7 @@
   },
   "upload_performed": true,
   "sensor_3v3_compatibility": "unverified: user supplied HC-SR04 label only",
-  "hardware_test": "not_performed",
+  "hardware_test": "Application serial telemetry verified; valid distance and accuracy pending",
   "prior_tests": {
     "core": "PASS",
     "server_tests_passed": 7,
@@ -46,6 +46,7 @@
     "log": "validation/upload-20261127.txt",
     "artifact_vendor_hash_checked": true,
     "exit_code": 0,
-    "boot_after_reset_verified": false
-  }
+    "boot_after_reset_verified": true
+  },
+  "runtime_observation": "validation/boot-check-20261127.json"
 }
