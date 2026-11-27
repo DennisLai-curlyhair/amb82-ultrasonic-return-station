@@ -8,6 +8,7 @@
 
 - [接線與操作手冊](docs/接線與測試操作手冊.html)（也提供同名 PDF）
 - [完整測試流程](docs/測試流程.md)／[接線圖](docs/wiring.svg)／[放置示意](docs/mounting.svg)
+- [麵包板孔位接線圖](docs/breadboard-wiring.svg)／[可列印版](docs/麵包板接線示意圖.html)（同名 PDF、PNG）
 - [硬體實測紀錄表](docs/test-results-template.csv)
 
 **實機尚未燒錄或驗收。** 自動測試使用合成距離與隔離資料庫；不得當成真實量測結果。GitHub 與 YouTube 連結尚未建立，之後填入正式報告。
