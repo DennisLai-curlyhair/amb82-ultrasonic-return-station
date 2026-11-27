@@ -101,7 +101,6 @@ SQLite 位於 data/events.sqlite3，主機接收到合法事件後先交易提�
 
 ## 參考
 
-- 課堂提供：1126超音波模組教學PPT (1).pptx（本地保留，不上傳）。
 - Realtek 官方範例： https://www.amebaiot.com.cn/zh/amebapro2-arduino-gpio-ultrasonic/
 - 本機 SDK 4.1.0：variants/ameba_amb82-mini/variant.cpp、variant.h，libraries/GPIO/examples/MeasureDistance_HCSR04_Ultrasonic。
 - HC-SR04 5V 規格： https://www.sparkfun.com/ultrasonic-distance-sensor-hc-sr04.html
@@ -110,4 +109,3 @@ SQLite 位於 data/events.sqlite3，主機接收到合法事件後先交易提�
 
 - GitHub：https://github.com/DennisLai-curlyhair/amb82-ultrasonic-return-station
 - YouTube：https://youtu.be/Cz3JztaFFxo
-- 實作報告另存於本地 reports/；不放入程式倉庫。
