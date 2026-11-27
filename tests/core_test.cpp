@@ -18,7 +18,27 @@ int main(){
  Core noisy;noisy.beginBaseline(now);for(int i=0;i<110;i++)feed(noisy,i%2?30:50);assert(!noisy.calibrated&&!noisy.calibrating&&!strcmp(noisy.calResult,"TIMEOUT"));
  Core badRange;badRange.beginBaseline(now);feed(badRange,5,20);assert(!badRange.calibrated&&!strcmp(badRange.calResult,"BASELINE_RANGE"));
  Core rollover;now=0xfffff000;base(rollover);feed(rollover,20,25);feed(rollover,30,25);feed(rollover,30,110);assert(total(rollover,"TAKEN")==1&&total(rollover,"OVERDUE")==1);
+ // Regression: one dropped echo every four samples used to reset all progress forever.
+ Core intermittent;base(intermittent);
+ for(int i=0;i<48;i++)feed(intermittent,20,1,i%4!=0);
+ assert(intermittent.place==Core::PRESENT&&!intermittent.fault);
+ for(int i=0;i<48;i++)feed(intermittent,30,1,i%4!=0);
+ assert(total(intermittent,"TAKEN")==1&&intermittent.loan);
+ for(int i=0;i<48;i++)feed(intermittent,20,1,i%4!=0);
+ assert(total(intermittent,"RETURNED")==1);
+ // Three far outliers in each 12 samples cannot erase a supported transition.
+ Core spikes;base(spikes);for(int i=0;i<36;i++)feed(spikes,i%4==0?153:20);
+ assert(spikes.place==Core::PRESENT);
+ // No consensus, stale windows or random recovery echoes may manufacture visits.
+ Core mixed;base(mixed);for(int i=0;i<60;i++)feed(mixed,i%2?20:30);
+ assert(mixed.place==Core::EMPTY&&total(mixed,"TAKEN")==0&&!strcmp(mixed.reason(),"LOW_CONSENSUS"));
+ Core sparse;base(sparse);feed(sparse,20,25);for(int i=0;i<40;i++)feed(sparse,30,1,i%4==0);
+ assert(sparse.fault&&total(sparse,"TAKEN")==0&&total(sparse,"RECOVERED")==0);
+ feed(sparse,30,25);assert(!sparse.fault&&total(sparse,"RECOVERED")==1&&total(sparse,"TAKEN")==0);
+ // A pending loan must still time out while valid but ambiguous distances occur.
+ Core timer;base(timer);feed(timer,20,25);feed(timer,30,25);feed(timer,27,110);assert(total(timer,"OVERDUE")==1);
+ Core bounds;base(bounds);feed(bounds,27,20);assert(!strcmp(bounds.reason(),"DEADBAND"));feed(bounds,100,20);assert(!strcmp(bounds.reason(),"BEYOND_BASELINE"));
  Core cache;for(int i=0;i<40;i++)cache.emit("TAKEN",i);assert(cache.size==32&&cache.evicted==8);cache.ack(1);assert(cache.size==32);cache.ack(9);assert(cache.size==31);
  assert(!cache.setReminder(4)&&!cache.setReminder(3601)&&cache.setReminder(10));
- puts("PASS: baseline, take/return, no duplicate, timeout alert, brief occlusion, echo failure, recovery, interrupted visits, calibration noise/range, millis rollover, replay buffer");
+ puts("PASS: dropout consensus, outliers, sparse echoes, ambiguous timer, diagnostics, baseline, take/return, no duplicate, timeout alert, brief occlusion, echo failure, recovery, interrupted visits, calibration noise/range, millis rollover, replay buffer");
 }

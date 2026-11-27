@@ -1,27 +1,27 @@
 {
   "date": "2026-11-27",
   "timezone": "Asia/Taipei",
-  "version": "0.1.0-return-station",
-  "core_tests": "PASS (native C++ state machine tests)",
+  "version": "0.2.0-return-station",
+  "core_tests": "PASS including intermittent echo and noise regressions",
   "server_tests": {
     "passed": 7,
     "failed": 0
   },
-  "dashboard_tests": "PASS (headless Chrome, synthetic fixtures)",
+  "dashboard_tests": "PASS including threshold and reason display",
   "lifecycle_smoke": "PASS (offline isolated SQLite, HTTP, clean shutdown)",
   "firmware_build": {
-    "sdk": "Realtek AmebaPro2 4.1.0",
-    "board": "AMB82-MINI",
-    "status": "PASS",
+    "path": "build/flash_ntz.bin",
     "bytes": 4788224,
-    "sha256": "9089a5fed2e544d178bb1e901f1d2a711964e3b6e4587e329345b48687eeec73",
-    "last_build_date": "2026-11-27"
+    "sha256": "c51c08433381fd2f6f34b0206614d17a9a64322609feae85731403bd0bb875a2",
+    "build": "PASS",
+    "board": "AMB82-MINI",
+    "sdk": "Realtek AmebaPro2 4.1.0"
   },
   "manual_pdf_pages": 7,
-  "uploaded": true,
+  "uploaded": false,
   "hardware_verified": false,
   "limitations": [
     "Tests use synthetic data. Physical wiring, accuracy, LEDs and long-duration reliability await validation."
   ],
-  "test_note": "Existing core, server and browser test results retained: tested core/app/tests are unchanged since 0196e8d. Current sketch changes are wiring comments, equivalent pin declarations and removal of an unused variable. Firmware recompiled successfully; official uploader reported upload success on COM4; reset, boot and sensor measurement remain unverified."
+  "test_note": "0.2.0 core regressions, 7 server tests and headless dashboard tests executed and passed. New firmware build passed. Physical board still runs 0.1.0; new algorithm has not been flashed or hardware-validated."
 }

@@ -17,6 +17,12 @@ checks=r'''<script>setTimeout(async()=>{const out=document.createElement('pre');
  fixture.fresh=false;render(fixture);check($('baselineButton').disabled&&$('reminderButton').disabled,'stale command block');check(points.length===0,'stale graph clear');
  fixture.fresh=true;fixture.state.status='EMPTY';fixture.state.raw_cm=30;fixture.state.ms++;render(fixture);render(fixture);check(points.length===1,'duplicate packet does not add graph sample');
  fixture.state.boot='b'.repeat(32);render(fixture);check(points.length===1,'boot clears history');
+ fixture.state.status='SETTLING';fixture.state.baseline_cm=16.79;fixture.state.raw_cm=14;fixture.state.filtered_cm=14;render(fixture);
+ check($('thresholds').textContent.includes('11.8'),'actual presence threshold visible');check($('status').textContent.includes('未進入'),'deadband explained on old firmware');
+ fixture.state.decision_reason='LOW_CONSENSUS';fixture.state.window_samples=12;fixture.state.valid_samples=9;fixture.state.present_votes=6;fixture.state.empty_votes=3;fixture.state.required_votes=9;fixture.state.confirmed_place='EMPTY';render(fixture);
+ check($('evidence').textContent.includes('有效 9'),'vote quality visible');check($('detail').textContent.includes('上次確認'),'pending state does not hide previous confirmed state');
+ fixture.state.decision_reason='BEYOND_BASELINE';render(fixture);check($('status').textContent.includes('超出'),'backplane mismatch explained');
+ fixture.fresh=false;render(fixture);check($('evidence').textContent==='','stale vote data cleared');
  out.textContent='PASS: raw, calibration confirmation/progress, invalid echo, stale, plot replay and reboot';
 }catch(e){out.textContent='FAIL: '+e.stack;}},500);</script>'''
 html=html.replace('<script src=',bootstrap+'<script src=',1).replace('</body>',checks+'</body>');page=bin/'dashboard-test.html';page.write_text(html,encoding='utf-8')

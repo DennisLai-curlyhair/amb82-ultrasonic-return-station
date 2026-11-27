@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Taipei",
+  "project_version": "0.1.0-return-station",
+  "status": "running_sensor_validation_pending",
+  "firmware": {
+    "path": "build/flash_ntz.bin",
+    "bytes": 4788224,
+    "sha256": "9089a5fed2e544d178bb1e901f1d2a711964e3b6e4587e329345b48687eeec73",
+    "build": "PASS",
+    "board": "AMB82-MINI",
+    "sdk": "Realtek AmebaPro2 4.1.0"
+  },
+  "source_hashes": {
+    "firmware/ReturnStation/ReturnStation.ino": "1a5604e8abb1d18ed7a47b0c2bd99dfeb3f5bb7217417462215f2679a167da05",
+    "firmware/ReturnStation/StationCore.h": "42c6c09d9800232914f56985a69a3f15b29675cd55ba933e754101460cc9e641",
+    "Build.ps1": "0623d906d33f3c98cb5ba492c8e3f2c2b15c170e54372adc0be10a14a24c7417"
+  },
+  "pins": {
+    "trig": 2,
+    "echo": 1
+  },
+  "serial_port_observed": {
+    "port": "COM4",
+    "description": "USB-SERIAL CH340",
+    "vid_pid": "1A86:7523",
+    "opened": true,
+    "note": "Official uploader used this port successfully; post-reset application boot not yet verified."
+  },
+  "upload_performed": true,
+  "sensor_3v3_compatibility": "unverified: user supplied HC-SR04 label only",
+  "hardware_test": "Application serial telemetry verified; valid distance and accuracy pending",
+  "prior_tests": {
+    "core": "PASS",
+    "server_tests_passed": 7,
+    "browser": "PASS",
+    "repeated_this_revision": false,
+    "core_app_tests_unchanged_since": "0196e8d"
+  },
+  "website": "http://localhost:8090",
+  "upload": {
+    "port": "COM4",
+    "tool": "Realtek ameba_pro2_tools 1.4.7 / image_windows.exe",
+    "official_recipe": "SDK 4.1.0 platform.txt",
+    "success_evidence": "upload success",
+    "log": "validation/upload-20261127.txt",
+    "artifact_vendor_hash_checked": true,
+    "exit_code": 0,
+    "boot_after_reset_verified": true
+  },
+  "runtime_observation": "validation/boot-check-20261127.json"
+}

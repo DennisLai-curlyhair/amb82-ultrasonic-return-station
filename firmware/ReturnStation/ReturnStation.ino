@@ -38,6 +38,10 @@ static void emitStatus(uint32_t now){
     Serial.print(",\"status\":\"");Serial.print(core.status());Serial.print("\",\"raw_cm\":");if(core.valid)Serial.print(core.raw,2);else Serial.print("null");
     Serial.print(",\"filtered_cm\":");if(core.valid&&core.count==5)Serial.print(core.filtered,2);else Serial.print("null");
     Serial.print(",\"baseline_cm\":");if(core.calibrated)Serial.print(core.baseline,2);else Serial.print("null");
+    Serial.print(",\"firmware\":\"0.2.0\",\"decision_reason\":\"");Serial.print(core.reason());
+    Serial.print("\",\"confirmed_place\":\"");Serial.print(core.confirmed());Serial.print("\",\"window_samples\":");Serial.print(core.recentCount);
+    Serial.print(",\"valid_samples\":");Serial.print(core.windowGood);Serial.print(",\"present_votes\":");Serial.print(core.presentVotes);
+    Serial.print(",\"empty_votes\":");Serial.print(core.emptyVotes);Serial.print(",\"required_votes\":");Serial.print(station::Core::REQUIRED);
     Serial.print(",\"reminder_s\":");Serial.print(core.reminder/1000);Serial.print(",\"loan_ms\":");if(core.loan)Serial.print(uint32_t(now-core.loanAt));else Serial.print("null");
     Serial.print(",\"cal_progress\":");Serial.print(core.calCount);Serial.print(",\"cal_result\":\"");Serial.print(core.calResult);
     Serial.print("\",\"pending_events\":");Serial.print(core.size);Serial.print(",\"evicted_events\":");Serial.print(core.evicted);Serial.println("}");

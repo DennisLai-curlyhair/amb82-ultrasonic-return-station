@@ -10,7 +10,15 @@ function render(d){
  $('status').textContent=valid?(names[s.status]||s.status):'等待有效資料';
  $('raw').textContent=valid?distance(s.raw_cm):'—';$('filtered').textContent=valid?distance(s.filtered_cm):'—';
  $('baseline').textContent=valid?distance(s.baseline_cm):'—';$('duration').textContent=valid&&s.loan_ms!==null?(s.loan_ms/1000).toFixed(1)+' 秒':'—';
- $('detail').textContent=!valid?'連線中斷期間不猜測借還結果。':s.status==='EMPTY'&&s.loan_ms===null?'目前沒有進行中的借還計時。':s.status==='OVERDUE'?'請確認物品是否需要放回。':'只在穩定切換時記錄一次；快速經過不立即算取放。';
+ const base=valid?s.baseline_cm:null;
+ const reason=valid?(s.decision_reason||(!Number.isFinite(s.raw_cm)?'MISSING_SAMPLE':Number.isFinite(base)&&Number.isFinite(s.filtered_cm)?s.filtered_cm>base+2?'BEYOND_BASELINE':s.filtered_cm>base-5&&s.filtered_cm<base-2?'DEADBAND':'LEGACY':'NEED_BASELINE')):'';
+ const explanations={NO_ECHO:'連續回波不足；不會把無回波當成取走。請檢查反射面與模組。',RECOVERING:'正在確認回波恢復；偶爾收到一筆資料還不算恢復。',MISSING_SAMPLE:'這一筆沒有有效回波；先等下一筆，不新增取放紀錄。',COLLECTING:'正在收集最近 12 筆讀值，通常約 1.2 秒。',BEYOND_BASELINE:'距離超過空位基準太多。請確認固定桌面／背板仍在原位；位置改動後需重設空位。',DEADBAND:'物體尚未進入在位範圍。讓盒頂更靠近感測器，並查看下方門檻。',LOW_CONSENSUS:'近幾筆距離仍不一致。固定盒子與感測器，等待至少 9 筆支持同一狀態。',TRANSIENT:'這筆讀值與多數讀值不同，暫不切換狀態。',NEED_BASELINE:'清空放置區並設定空位距離；設定時請移開雙手。',LEGACY:'目前仍是舊版韌體：漏一筆回波就重算等待時間。新版韌體需重新燒錄。'};
+ const confirmed=valid&&s.status==='SETTLING'&&['PRESENT','EMPTY'].includes(s.confirmed_place)?' 上次確認：'+(s.confirmed_place==='PRESENT'?'物品在位。':'空位。'):'';
+ $('detail').textContent=!valid?'連線中斷期間不猜測借還結果。':explanations[reason]?explanations[reason]+confirmed:s.status==='EMPTY'&&s.loan_ms===null?'先放入盒子並等「物品在位」，再取走，才會開始借還計時。':s.status==='OVERDUE'?'已超過提醒時間，請確認物品是否放回。':'只有確認狀態切換時才記錄一次。';
+ $('thresholds').textContent=Number.isFinite(base)?`判斷門檻：在位 ≤ ${(base-5).toFixed(1)} cm；空位 ${(base-2).toFixed(1)}–${(base+2).toFixed(1)} cm。`:'尚未設定空位基準。';
+ $('evidence').textContent=!valid?'':Number.isInteger(s.required_votes)?`最近 ${s.window_samples}/12 筆：有效 ${s.valid_samples} 筆；支持在位 ${s.present_votes}／空位 ${s.empty_votes}（需 ${s.required_votes} 筆）。`:'新版網頁已就緒；目前板端尚未提供判斷票數。';
+ if(valid&&s.status==='SETTLING'){$('status').textContent={MISSING_SAMPLE:'回波暫時不足',BEYOND_BASELINE:'反射面超出空位範圍',DEADBAND:'物體未進入在位範圍',LOW_CONSENSUS:'讀值不一致，確認中',COLLECTING:'正在收集判斷資料',TRANSIENT:'略過短暫波動'}[reason]||names.SETTLING;}
+
  const reasons={COLLECTING:'收集讀值',WAIT_STABLE:'距離仍在波動，等待穩定',COMPLETE:'空位設定完成',TIMEOUT:'10 秒內未取得穩定距離，請固定支架再試',BASELINE_RANGE:'空位距離需在 10–100 cm'};
  $('calibration').textContent=valid?(reasons[s.cal_result]||'請先清空放置區')+(s.status==='CALIBRATING'?' · '+s.cal_progress+'/20 筆':''):'等待開發板';
  $('diagnostics').textContent=(d.error||'')+(valid?' · 待保存事件 '+s.pending_events+' · 快取覆寫累計 '+s.evicted_events:'');
