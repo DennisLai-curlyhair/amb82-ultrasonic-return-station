@@ -16,6 +16,8 @@
 
 每 100ms 量距、即時回傳原始與濾波距離、空位校正、1.5 秒穩定判斷、取走／放回計時、逾時 LED 提醒、無回波異常、事件 ACK 與板端 32 筆快取。電腦端提供 localhost:8090 網頁及 SQLite 紀錄。
 
+已於 2026-11-27 經 COM4 燒錄成功，官方工具回報 `upload success`；開機及感測測試待 RESET 後確認。
+
 ## 編譯與燒錄順序
 
 在專案根目錄執行。以本機 Arduino CLI、Realtek AmebaPro2 4.1.0 編譯 AMB82-MINI：
@@ -43,3 +45,7 @@ powershell -ExecutionPolicy Bypass -File .\Start.ps1 -SerialPort COM4
 網址 http://localhost:8090；先確認原始距離有更新，再清空放置區並按「設定空位距離」。
 
 建置輸出位於 build/flash_ntz.bin；這個任務不需要另外上傳 NN 模型。驗證資料見 validation/flash-readiness.json。軟體完成與編譯成功不等於感測器電壓相容性或量距實測已完成。
+
+### 上傳工具相容性修正
+
+Arduino CLI 的 upload 檔案探索無法辨識 Realtek 固定名稱 flash_ntz.bin。Build.ps1 已改用 SDK platform.txt 同一條官方 image_windows.exe 上傳流程，並先核對 vendor 暫存映像與本專案 build/flash_ntz.bin 的 SHA256 相同；仍需 exit code 0 與 upload success 才判定成功。

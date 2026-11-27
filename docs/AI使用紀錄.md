@@ -73,3 +73,11 @@
 - Realtek SDK 4.1.0 重新編譯成功，產生 4,788,224 bytes 的 flash_ntz.bin；雜湊與來源紀錄保存在 validation/flash-readiness.json。
 - 原核心、後端、瀏覽器測試的程式及測試檔與初版相同，沿用既有通過結果，不宣稱本次有重跑全部測試。
 - 僅列舉到 COM4 的 CH340 裝置，未開啟序列埠、未證實 BOOT 狀態，也未燒錄。HC-SR04 實際 3.3V 相容性仍待確認。
+
+
+## 首次實際燒錄與工具修正（2026-11-27）
+
+- 使用者表示已進入燒錄模式，授權上傳。首次編譯成功，但 Arduino CLI upload 回報找不到有效 build artifact，尚未開始寫入。
+- 查閱本機 Realtek SDK platform.txt，改用相同參數的官方 image_windows.exe，加入編譯檔與工具暫存映像 SHA256 一致性檢查；保留編譯與完整成功標記檢查。
+- COM4 第二次上傳完成，官方工具回報 upload success、程序 exit code 0。紀錄保存於 validation/upload-20261127.txt，校驗值見 flash-readiness.json。
+- 尚待使用者按 RESET，之後驗證程式啟動、USB 資料及實際超音波量測。燒錄成功不代表已確認 HC-SR04 的 3.3V 相容性。
