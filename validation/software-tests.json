@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-27",
+  "timezone": "Asia/Taipei",
+  "version": "0.1.0-return-station",
+  "core_tests": "PASS (native C++ state machine tests)",
+  "server_tests": {
+    "passed": 7,
+    "failed": 0
+  },
+  "dashboard_tests": "PASS (headless Chrome, synthetic fixtures)",
+  "lifecycle_smoke": "PASS (offline isolated SQLite, HTTP, clean shutdown)",
+  "firmware_build": {
+    "sdk": "Realtek AmebaPro2 4.1.0",
+    "board": "AMB82-MINI",
+    "status": "PASS",
+    "bytes": 4788224,
+    "sha256": "db3fd525cd9840c536b38c1e0e31a4b6eb39285787656cb7dbfaadfe34b7d2eb"
+  },
+  "manual_pdf_pages": 6,
+  "uploaded": false,
+  "hardware_verified": false,
+  "limitations": [
+    "Tests use synthetic data. Physical wiring, accuracy, LEDs and long-duration reliability await validation."
+  ]
+}

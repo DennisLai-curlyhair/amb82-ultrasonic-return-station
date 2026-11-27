@@ -1,0 +1,13 @@
+/.venv/
+/.build/
+/.tools/
+/build/
+/data/
+/tests/bin/
+__pycache__/
+*.pyc
+.instance-lock
+*.pptx
+*.pdf
+/reports/
+*.log
